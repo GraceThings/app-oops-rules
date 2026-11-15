@@ -8,7 +8,6 @@ Users can subscribe inside **App Oops -> Rules -> Community Rules -> `+` (Add Su
 
 - **GitHub Repository / Shorthand**: `https://github.com/GraceThings/app-oops-rules` (or `GraceThings/app-oops-rules`)
 - **GitHub Raw**: `https://raw.githubusercontent.com/GraceThings/app-oops-rules/main/index.json`
-- **jsDelivr CDN**: `https://cdn.jsdelivr.net/gh/GraceThings/app-oops-rules@main/index.json`
 - **Gitee Mirror**: `https://gitee.com/GraceThings/app-oops-rules`
 
 ## Repository Structure
@@ -24,7 +23,7 @@ app-oops-rules/
     └── workflows/
         ├── validate-pr.yml              # Validates JSON schema & AppOps whitelist on PRs
         ├── issue-to-pr.yml              # Converts rule-submission Issues into PRs automatically
-        └── build-index-and-sync.yml     # Builds index.json on main and mirrors to Gitee
+        └── build-index.yml              # Builds index.json on main
 ```
 
 ## Rule JSON Schema
@@ -33,15 +32,14 @@ app-oops-rules/
 {
   "id": "anti-shake-clipboard",
   "packageName": "com.taobao.taobao",
-  "title": "拦截摇一摇广告与读剪贴板",
-  "description": "禁用加速度计/陀螺仪并拦截读取剪贴板，保留写入剪贴板。",
+  "title": "限制传感器与活动识别 + 拦截读取剪贴板",
+  "description": "拦截身体传感器、活动识别与后台读取剪贴板（保留手动复制粘贴功能）。",
   "author": "GraceThings",
   "level": "balanced",
   "recommended": true,
-  "updatedAt": "2026-11-12",
+  "updatedAt": "2026-11-15",
   "ops": {
     "BODY_SENSORS": "IGNORE",
-    "HIGH_SAMPLING_RATE_SENSORS": "IGNORE",
     "ACTIVITY_RECOGNITION": "IGNORE",
     "READ_CLIPBOARD": "IGNORE"
   }
@@ -54,7 +52,7 @@ app-oops-rules/
 - `strict`
 
 ### Allowed `ops` Keys & Modes
-- **Keys**: `BODY_SENSORS`, `BODY_SENSORS_BACKGROUND`, `HIGH_SAMPLING_RATE_SENSORS`, `ACTIVITY_RECOGNITION`, `READ_CLIPBOARD`, `WRITE_CLIPBOARD`, `QUERY_ALL_PACKAGES`, `GET_USAGE_STATS`, `RUN_IN_BACKGROUND`, `RUN_ANY_IN_BACKGROUND`, `WAKE_LOCK`, `SYSTEM_ALERT_WINDOW`, `WRITE_SETTINGS`, `ACCESS_NOTIFICATIONS`
+- **Keys**: `BODY_SENSORS`, `ACTIVITY_RECOGNITION`, `READ_CLIPBOARD`, `WRITE_CLIPBOARD`, `QUERY_ALL_PACKAGES`, `GET_USAGE_STATS`, `RUN_IN_BACKGROUND`, `RUN_ANY_IN_BACKGROUND`, `WAKE_LOCK`, `SYSTEM_ALERT_WINDOW`, `WRITE_SETTINGS`, `ACCESS_NOTIFICATIONS`
 - **Modes**: `ALLOW`, `IGNORE`, `DENY`, `DEFAULT`
 
 ## Setting Up Gitee Mirror Sync

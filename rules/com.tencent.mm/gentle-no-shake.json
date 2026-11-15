@@ -1,15 +1,14 @@
 {
   "id": "gentle-no-shake",
   "packageName": "com.tencent.mm",
-  "title": "温和防摇一摇与剪贴板偷窥（不影响消息推送）",
-  "description": "仅限制运动传感器及可选读取应用列表，不限制后台运行和 WakeLock，保障即时消息接收。",
+  "title": "温和隐私限制（不影响消息推送）",
+  "description": "仅限制身体传感器与读取应用列表，不限制后台运行和 WakeLock，保障即时消息接收。",
   "author": "GraceThings",
   "level": "gentle",
   "recommended": true,
-  "updatedAt": "2026-11-12",
+  "updatedAt": "2026-11-15",
   "ops": {
     "BODY_SENSORS": "IGNORE",
-    "HIGH_SAMPLING_RATE_SENSORS": "IGNORE",
     "QUERY_ALL_PACKAGES": "IGNORE"
   }
 }
