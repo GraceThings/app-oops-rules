@@ -1,0 +1,22 @@
+{
+  "id": "custom-privacy-rule",
+  "packageName": "com.dianping.v1",
+  "title": "拦截大众点评大部分权限",
+  "description": "",
+  "author": "Anonymous",
+  "level": "strict",
+  "recommended": false,
+  "updatedAt": "2026-12-31",
+  "ops": {
+    "RUN_ANY_IN_BACKGROUND": "IGNORE",
+    "QUERY_ALL_PACKAGES": "IGNORE",
+    "WAKE_LOCK": "IGNORE",
+    "ACTIVITY_RECOGNITION": "IGNORE",
+    "READ_CLIPBOARD": "IGNORE",
+    "RUN_IN_BACKGROUND": "IGNORE",
+    "WRITE_CLIPBOARD": "ALLOW",
+    "BODY_SENSORS": "IGNORE",
+    "SYSTEM_ALERT_WINDOW": "IGNORE",
+    "WRITE_SETTINGS": "IGNORE"
+  }
+}
